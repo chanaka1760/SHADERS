@@ -497,215 +497,193 @@
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                     </svg>
                 </button>
-                <p id="copy-feedback" class="font-mono text-xs text-emerald-400 mt-3 h-4 opacity-0 transition-opacity duration-300">
-                    Copied to clipboard!
-                </p>
+                <p id="copy-feedback" class="font-mono text-xs text-emerald-400 mt-3 h-4 opacity-0 transition-opacity duration-300"></p>
             </div>
         </section>
+
     </main>
 
     <!-- 6. Footer -->
-    <footer class="relative z-10 mt-16 border-t border-white/10 bg-void/80 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-                <div class="flex items-center gap-2">
-                    <span class="font-display font-extrabold text-lg tracking-[0.18em] text-white neon-text-cyan">SHADERS</span>
-                </div>
-                <p class="font-mono text-xs sm:text-sm text-slate-400">
-                    &copy; 2026 <span class="text-white font-semibold">SHADERS</span>. Developed by <span class="text-cyanNeon">Chanaka &amp; Janani</span> | Hosted by <span class="text-pinkNeon">Chanaka</span>.
+    <footer class="relative z-10 border-t border-white/10 bg-void/80 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold tracking-[0.2em] text-white neon-text-cyan text-sm">SHADERS</span>
+                <span class="text-slate-600">|</span>
+                <span class="font-mono text-xs text-slate-400">&copy; 2026</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 font-mono text-xs text-slate-400">
+                <p>
+                    Developers: <span class="text-cyanNeon">Chanaka</span> &amp; <span class="text-pinkNeon">Janani</span>
+                    <span class="mx-2 text-slate-600">&bull;</span>
+                    Web Host: <span class="text-purple-300">Chanaka</span>
                 </p>
+
+                <!-- WhatsApp Link -->
+                <a href="https://wa.me/9476400256" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400 hover:shadow-[0_0_15px_rgba(52,211,153,0.4)] transition-all duration-300">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.88 9.88 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.46-4.44 9.9-9.88 9.9zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                    <span>+94 7640 0256</span>
+                </a>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive JavaScript -->
+    <!-- Interactive Scripts -->
     <script>
-        // 1. Mobile Navigation Toggle
+        // 1. Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+
         if (mobileMenuBtn && mobileMenu) {
             mobileMenuBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
             });
+
+            // Close menu when a link is clicked
             mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
             });
         }
 
-        // 2. Copy Credit Button (iFrame-safe document.execCommand)
+        // 2. Copy Project Credit Button
         const copyBtn = document.getElementById('copy-tag-btn');
         const copyFeedback = document.getElementById('copy-feedback');
+
         if (copyBtn && copyFeedback) {
-            copyBtn.addEventListener('click', () => {
-                const text = "SHADERS — Developed by Chanaka & Janani | Hosted by Chanaka";
-                const tempInput = document.createElement('textarea');
-                tempInput.value = text;
-                document.body.appendChild(tempInput);
-                tempInput.select();
+            copyBtn.addEventListener('click', async () => {
+                const creditText = 'SHADERS | Developed by Chanaka & Janani | Web Host: Chanaka';
                 try {
-                    document.execCommand('copy');
+                    await navigator.clipboard.writeText(creditText);
+                    copyFeedback.textContent = '✓ Project credit copied to clipboard!';
                     copyFeedback.classList.remove('opacity-0');
-                    setTimeout(() => copyFeedback.classList.add('opacity-0'), 2200);
-                } catch (e) {
-                    console.error('Copy failed', e);
+                    setTimeout(() => {
+                        copyFeedback.classList.add('opacity-0');
+                    }, 2500);
+                } catch (err) {
+                    copyFeedback.textContent = creditText;
+                    copyFeedback.classList.remove('opacity-0');
                 }
-                document.body.removeChild(tempInput);
             });
         }
 
-        // 3. Reactive Neon Background Particle Canvas
+        // 3. Interactive Background Particle Canvas (#bg-canvas)
         const bgCanvas = document.getElementById('bg-canvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        let particles = [];
-        const mouse = { x: null, y: null, radius: 140 };
+        if (bgCanvas) {
+            const ctx = bgCanvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            const colors = ['rgba(0, 240, 255, 0.5)', 'rgba(255, 0, 127, 0.45)', 'rgba(138, 43, 226, 0.5)'];
 
-        function resizeBgCanvas() {
-            bgCanvas.width = window.innerWidth;
-            bgCanvas.height = window.innerHeight;
-            initParticles();
-        }
+            function resizeBg() {
+                width = bgCanvas.width = window.innerWidth;
+                height = bgCanvas.height = window.innerHeight;
+            }
+            resizeBg();
+            window.addEventListener('resize', resizeBg);
 
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-
-        window.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * bgCanvas.width;
-                this.y = Math.random() * bgCanvas.height;
-                this.size = Math.random() * 2 + 0.8;
-                this.vx = (Math.random() - 0.5) * 0.45;
-                this.vy = (Math.random() - 0.5) * 0.45;
-                const colors = ['#00f0ff', '#ff007f', '#8a2be2'];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
+            const particleCount = Math.min(Math.floor(window.innerWidth / 22), 65);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    radius: Math.random() * 1.8 + 0.6,
+                    color: colors[i % colors.length]
+                });
             }
 
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
+            function animateBg() {
+                ctx.clearRect(0, 0, width, height);
 
-                if (this.x < 0 || this.x > bgCanvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > bgCanvas.height) this.vy *= -1;
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
 
-                // Subtle mouse repulsion/interaction
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = this.x - mouse.x;
-                    const dy = this.y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius) {
-                        const force = (mouse.radius - dist) / mouse.radius;
-                        this.x += (dx / dist) * force * 1.6;
-                        this.y += (dy / dist) * force * 1.6;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // Connect nearby particles
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(0, 240, 255, ${0.12 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 0.7;
+                            ctx.stroke();
+                        }
                     }
                 }
+                requestAnimationFrame(animateBg);
             }
-
-            draw() {
-                bgCtx.beginPath();
-                bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                bgCtx.fillStyle = this.color;
-                bgCtx.shadowBlur = 10;
-                bgCtx.shadowColor = this.color;
-                bgCtx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(Math.floor((bgCanvas.width * bgCanvas.height) / 18000), 75);
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateBg() {
-            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-
-            // Connect nearby particles with subtle neon lines
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 120) {
-                        bgCtx.beginPath();
-                        bgCtx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 120) * 0.14})`;
-                        bgCtx.lineWidth = 0.7;
-                        bgCtx.shadowBlur = 0;
-                        bgCtx.moveTo(particles[i].x, particles[i].y);
-                        bgCtx.lineTo(particles[j].x, particles[j].y);
-                        bgCtx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateBg);
-        }
-
-        // 4. Live Showcase Shader Canvas: Neon Pulse Wave
-        const waveCanvas = document.getElementById('shader-wave');
-        const waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
-        let waveTime = 0;
-
-        function resizeWaveCanvas() {
-            if (!waveCanvas) return;
-            const rect = waveCanvas.parentElement.getBoundingClientRect();
-            waveCanvas.width = rect.width;
-            waveCanvas.height = rect.height;
-        }
-
-        function drawWaveShader() {
-            if (!waveCtx) return;
-            const w = waveCanvas.width;
-            const h = waveCanvas.height;
-            waveCtx.fillStyle = 'rgba(7, 7, 18, 0.25)';
-            waveCtx.fillRect(0, 0, w, h);
-
-            const waves = [
-                { color: '#00f0ff', amp: 28, freq: 0.022, speed: 0.04, offset: 0 },
-                { color: '#8a2be2', amp: 22, freq: 0.03, speed: 0.03, offset: 2 },
-                { color: '#ff007f', amp: 18, freq: 0.018, speed: 0.05, offset: 4 }
-            ];
-
-            waves.forEach(wave => {
-                waveCtx.beginPath();
-                waveCtx.lineWidth = 2.5;
-                waveCtx.strokeStyle = wave.color;
-                waveCtx.shadowBlur = 12;
-                waveCtx.shadowColor = wave.color;
-
-                for (let x = 0; x < w; x++) {
-                    const y = h / 2 + Math.sin(x * wave.freq + waveTime * wave.speed + wave.offset) * wave.amp;
-                    if (x === 0) waveCtx.moveTo(x, y);
-                    else waveCtx.lineTo(x, y);
-                }
-                waveCtx.stroke();
-            });
-
-            waveTime += 1;
-            requestAnimationFrame(drawWaveShader);
-        }
-
-        // Initialize on load and handle resize
-        window.addEventListener('resize', () => {
-            resizeBgCanvas();
-            resizeWaveCanvas();
-        });
-
-        window.onload = function () {
-            resizeBgCanvas();
             animateBg();
-            resizeWaveCanvas();
-            drawWaveShader();
-        };
+        }
+
+        // 4. Showcase Card 1: Neon Pulse Wave Canvas (#shader-wave)
+        const waveCanvas = document.getElementById('shader-wave');
+        if (waveCanvas) {
+            const wCtx = waveCanvas.getContext('2d');
+            let t = 0;
+
+            function resizeWave() {
+                const rect = waveCanvas.parentElement.getBoundingClientRect();
+                waveCanvas.width = rect.width || 400;
+                waveCanvas.height = rect.height || 224;
+            }
+            resizeWave();
+            window.addEventListener('resize', resizeWave);
+
+            function drawWave() {
+                const w = waveCanvas.width;
+                const h = waveCanvas.height;
+                wCtx.fillStyle = 'rgba(7, 7, 18, 0.25)';
+                wCtx.fillRect(0, 0, w, h);
+
+                const waves = [
+                    { color: '#00f0ff', amp: 28, freq: 0.022, speed: 0.04, phase: 0 },
+                    { color: '#ff007f', amp: 22, freq: 0.018, speed: -0.032, phase: 2 },
+                    { color: '#8a2be2', amp: 18, freq: 0.03, speed: 0.025, phase: 4 }
+                ];
+
+                waves.forEach(wave => {
+                    wCtx.beginPath();
+                    wCtx.strokeStyle = wave.color;
+                    wCtx.lineWidth = 2.2;
+                    wCtx.shadowColor = wave.color;
+                    wCtx.shadowBlur = 12;
+
+                    for (let x = 0; x <= w; x += 4) {
+                        const y = h / 2
+                            + Math.sin(x * wave.freq + t * wave.speed * 60 + wave.phase) * wave.amp
+                            * Math.sin((x / w) * Math.PI);
+                        if (x === 0) wCtx.moveTo(x, y);
+                        else wCtx.lineTo(x, y);
+                    }
+                    wCtx.stroke();
+                    wCtx.shadowBlur = 0;
+                });
+
+                t += 0.016;
+                requestAnimationFrame(drawWave);
+            }
+            drawWave();
+        }
     </script>
 </body>
 </html>
